@@ -2,16 +2,17 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Resources\Genres\GenreResource;
+use App\Filament\Resources\Movies\MovieResource;
+use App\Filament\Resources\Platforms\PlatformResource;
+use App\Filament\Resources\Users\UserResource;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
-use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -32,20 +33,19 @@ class AdminPanelProvider extends PanelProvider
             ->profile()
             ->registration()
             ->spa()
+            ->brandName('My Watchlist')->topNavigation()->breadcrumbs(false)
             ->maxContentWidth('full')
             ->colors([
-                'primary' => Color::Emerald,
+                'primary' => Color::Amber,
+                'success' => Color::Emerald,
             ])
-            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
-            ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
-            ->pages([
-                Dashboard::class,
+            ->resources([
+                MovieResource::class,
+                GenreResource::class,
+                PlatformResource::class,
+                UserResource::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
-            ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
-            ])
+
             ->middleware([
                 DisableBladeIconComponents::class,
                 EncryptCookies::class,

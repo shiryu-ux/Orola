@@ -1,7 +1,6 @@
 <?php
 
+use Filament\Http\Controllers\RedirectToHomeController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', RedirectToHomeController::class);
