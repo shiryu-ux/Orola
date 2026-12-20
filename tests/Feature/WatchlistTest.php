@@ -58,9 +58,9 @@ test('a viewer can organize, watch and remove a movie', function () {
 
 test('saved notes stay hidden on movie cards and forms', function () {
     $this->actingAs($viewer = User::factory()->create());
-    $movie = Movie::factory()->for($viewer)->create(['notes' => 'Family night']);
+    $movie = Movie::factory()->for($viewer)->create(['title' => 'Interstellar', 'notes' => 'Family night']);
 
-    Livewire::test(ManageMovies::class)->assertDontSee('Family night')
+    Livewire::test(ManageMovies::class)->assertSee('posters/interstellar.jpg')->assertDontSee('Family night')
         ->mountTableAction('edit', $movie)->assertFormFieldDoesNotExist('notes');
     Livewire::test(ManageMovies::class)->mountAction('create')->assertFormFieldDoesNotExist('notes');
 });

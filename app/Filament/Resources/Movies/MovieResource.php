@@ -14,6 +14,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
@@ -59,6 +60,11 @@ class MovieResource extends Resource
             ->contentGrid(['md' => 2, 'xl' => 3, '2xl' => 4])
             ->columns([
                 Stack::make([
+                    ImageColumn::make('poster')->disk('local')->visibility('private')
+                        ->defaultImageUrl(fn (Movie $record): ?string => $record->defaultPosterUrl())
+                        ->alt(fn (Movie $record): string => $record->title.' poster')
+                        ->imageWidth('100%')->imageHeight('auto')
+                        ->extraImgAttributes(['loading' => 'lazy', 'style' => 'aspect-ratio: 2 / 3; object-fit: cover; border-radius: 0.75rem;']),
                     Split::make([
                         TextColumn::make('genre.name')->color('gray')->weight('medium')->wrap(),
                         TextColumn::make('watched')->label('Status')->badge()->sortable()->grow(false)
